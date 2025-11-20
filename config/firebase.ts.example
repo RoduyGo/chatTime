@@ -1,0 +1,26 @@
+import { initializeApp } from 'firebase/app';
+import { getAuth } from 'firebase/auth';
+import { getFirestore } from 'firebase/firestore';
+// import { getStorage } from 'firebase/storage'; // Uncomment nếu đã nâng cấp Firebase Blaze Plan
+
+// TODO: Thay thế bằng Firebase config của bạn
+// Lấy config từ: https://console.firebase.google.com/ > Project Settings > Your apps > Config
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY_HERE",
+  authDomain: "your-project-id.firebaseapp.com",
+  projectId: "your-project-id",
+  storageBucket: "your-project-id.appspot.com",
+  messagingSenderId: "123456789012",
+  appId: "1:123456789012:web:abcdef1234567890"
+  // measurementId: "G-XXXXXXXXXX" // Optional, nếu có Google Analytics
+};
+
+// Khởi tạo Firebase
+const app = initializeApp(firebaseConfig);
+
+// Khởi tạo các dịch vụ Firebase
+export const auth = getAuth(app);
+export const db = getFirestore(app);
+// export const storage = getStorage(app); // Uncomment nếu đã nâng cấp Firebase Blaze Plan
+
+export default app;

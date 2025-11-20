@@ -1,50 +1,189 @@
-# Welcome to your Expo app 👋
+# 💬 ChatTime - Real-time Chat App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+<div align="center">
+  <img src="./assets/images/icon.png" alt="ChatTime Logo" width="120"/>
+  
+  <p>Ứng dụng chat real-time được xây dựng bằng React Native & Firebase</p>
+  
+  [![React Native](https://img.shields.io/badge/React%20Native-0.76-blue.svg)](https://reactnative.dev/)
+  [![Expo](https://img.shields.io/badge/Expo-52.0-black.svg)](https://expo.dev/)
+  [![Firebase](https://img.shields.io/badge/Firebase-11.1-orange.svg)](https://firebase.google.com/)
+  [![TypeScript](https://img.shields.io/badge/TypeScript-5.3-blue.svg)](https://www.typescriptlang.org/)
+</div>
 
-## Get started
+---
 
-1. Install dependencies
+## 📱 Giới thiệu
 
-   ```bash
-   npm install
-   ```
+**ChatTime** là ứng dụng nhắn tin real-time với đầy đủ tính năng cơ bản của một ứng dụng chat hiện đại:
 
-2. Start the app
+- 💬 Gửi/nhận tin nhắn real-time
+- 👥 Tìm kiếm và chat với bạn bè
+- 🔔 Badge tin nhắn chưa đọc
+- 🟢 Trạng thái online/offline
+- 🎨 Giao diện đẹp, hiện đại
+- 🔐 Bảo mật với Firebase Authentication
 
-   ```bash
-   npx expo start
-   ```
+---
 
-In the output, you'll find options to open the app in a
+## ✨ Tính năng
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+### ✅ Đã hoàn thành
+- [x] Đăng ký/đăng nhập bằng Email & Password
+- [x] Tìm kiếm người dùng theo email
+- [x] Tạo cuộc hội thoại mới
+- [x] Gửi/nhận tin nhắn văn bản real-time
+- [x] Danh sách hội thoại với tin nhắn mới nhất
+- [x] Badge số lượng tin nhắn chưa đọc
+- [x] Trạng thái online/offline real-time
+- [x] Auto-scroll đến tin nhắn mới nhất
+- [x] Responsive UI trên mọi kích thước màn hình
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### 🚧 Tính năng bị tắt tạm thời
+- [ ] Gửi ảnh (yêu cầu Firebase Blaze Plan)
+- [ ] Gửi file đính kèm (yêu cầu Firebase Blaze Plan)
 
-## Get a fresh project
+---
 
-When you're ready, run:
+## 🚀 Quick Start
+
+### Yêu cầu hệ thống
+- Node.js >= 20.11.0
+- npm >= 10.0.0
+- Git
+- Tài khoản Firebase (miễn phí)
+
+### Cài đặt
 
 ```bash
-npm run reset-project
+# 1. Clone repository
+git clone https://github.com/YOUR_USERNAME/chatTime.git
+cd chatTime
+
+# 2. Cài đặt dependencies
+npm install
+
+# 3. Cấu hình Firebase
+cp config/firebase.ts.example config/firebase.ts
+# Sau đó mở firebase.ts và điền Firebase config của bạn
+
+# 4. Chạy app
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Chạy trên thiết bị
 
-## Learn more
+- **Android:** Nhấn `a` trong terminal (yêu cầu Android Studio)
+- **iOS:** Nhấn `i` trong terminal (chỉ macOS, yêu cầu Xcode)
+- **Điện thoại:** Quét QR code bằng app Expo Go
 
-To learn more about developing your project with Expo, look at the following resources:
+---
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## 📚 Hướng dẫn chi tiết
 
-## Join the community
+| Hướng dẫn | Mô tả |
+|-----------|-------|
+| **[SETUP_GUIDE.md](./SETUP_GUIDE.md)** | Hướng dẫn setup đầy đủ từ clone repo đến chạy app |
+| **[HUONG_DAN_FIREBASE.md](./HUONG_DAN_FIREBASE.md)** | Hướng dẫn tạo và cấu hình Firebase project |
+| **[HUONG_DAN_SU_DUNG.md](./HUONG_DAN_SU_DUNG.md)** | Hướng dẫn sử dụng app cho người dùng cuối |
+| **[README_FINAL.md](./README_FINAL.md)** | Tổng kết kết quả và tech stack |
 
-Join our community of developers creating universal apps.
+---
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## 🛠️ Tech Stack
+
+**Frontend:**
+- React Native (Expo SDK 52)
+- TypeScript
+- Expo Router (File-based routing)
+- React Context API (State management)
+
+**Backend:**
+- Firebase Authentication
+- Firebase Firestore (Real-time database)
+- Firebase Storage (tạm thời tắt)
+
+**Libraries:**
+- `react-native-safe-area-context`
+- `@react-native-async-storage/async-storage`
+- `expo-image-picker`
+
+---
+
+## 📁 Cấu trúc Project
+
+```
+chatTime/
+├── app/                     # Screens (Expo Router)
+│   ├── login.tsx           # Màn hình đăng nhập/đăng ký
+│   ├── conversations.tsx   # Danh sách hội thoại
+│   └── chat/[conversationId].tsx  # Màn hình chat
+├── config/
+│   ├── firebase.ts         # Firebase config (GITIGNORED)
+│   └── firebase.ts.example # Mẫu cấu hình
+├── contexts/
+│   ├── AuthContext.tsx     # Authentication state
+│   └── ChatContext.tsx     # Chat state
+├── services/
+│   └── chatService.ts      # Firestore operations
+└── types/
+    └── chat.ts             # TypeScript types
+```
+
+---
+
+## 🔒 Bảo mật
+
+- ✅ Firebase config không được commit (có trong `.gitignore`)
+- ✅ Firestore Security Rules yêu cầu authentication
+- ✅ Validation đầy đủ cho email & password
+- ✅ Error handling toàn diện
+
+---
+
+## 🐛 Troubleshooting
+
+Gặp vấn đề? Xem:
+- [SETUP_GUIDE.md](./SETUP_GUIDE.md) - Phần "Xử lý lỗi thường gặp"
+- [Issues](https://github.com/YOUR_USERNAME/chatTime/issues) - Tạo issue mới
+
+---
+
+## 🎓 Học từ project này
+
+Project này phù hợp để học:
+- React Native + Expo basics
+- Firebase Authentication
+- Firestore real-time queries
+- React Context API
+- TypeScript trong React Native
+- File-based routing với Expo Router
+
+---
+
+## 📄 License
+
+Dự án này được tạo cho mục đích học tập. Free to use, modify, and distribute.
+
+---
+
+## 👨‍💻 Author
+
+**Your Name**
+- GitHub: [@YOUR_USERNAME](https://github.com/YOUR_USERNAME)
+
+---
+
+## 🙏 Acknowledgments
+
+- [Expo](https://expo.dev/)
+- [Firebase](https://firebase.google.com/)
+- [React Native](https://reactnative.dev/)
+
+---
+
+<div align="center">
+  Made with ❤️ using React Native & Firebase
+  
+  ⭐ Star this repo if you find it helpful!
+</div>
